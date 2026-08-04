@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zesto Cafe · Gen Z Menu</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f9f5f0;
+            color: #1e1e2a;
+            scroll-behavior: smooth;
+        }
+
+        /* glassmorphism + gen z glow */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .neon-border {
+            border: 2px solid #ffb7c5;
+            box-shadow: 0 0 20px #ffb7c580, inset 0 0 20px #ffb7c540;
+        }
+
+        /* navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background: rgba(255, 245, 240, 0.8);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 99;
+            border-bottom: 2px solid #ffd9c0;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f9735c, #f7a072);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo i {
+            background: none;
+            -webkit-text-fill-color: #f9735c;
+            margin-right: 6px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 500;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2d2a3b;
+            transition: 0.2s;
+            font-size: 1.1rem;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: #f9735c;
+            color: #f9735c;
+        }
+
+        .btn-reserve-nav {
+            background: #f9735c;
+            color: #fff !important;
+            padding: 0.4rem 1.4rem;
+            border-radius: 60px;
+            border-bottom: none !important;
+            transition: 0.2s;
+            font-weight: 600;
+        }
+
+        .btn-reserve-nav:hover {
+            background: #e05a42;
+            transform: scale(1.05);
+            border-bottom: none !important;
+        }
+
+        /* hero */
+        .hero {
+            padding: 3.5rem 5% 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+            background: radial-gradient(circle at 80% 20%, #fff3e6, #fce9db);
+        }
+
+        .hero-text {
+            flex: 1 1 280px;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(145deg, #3d2c2a, #b35e3a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text .sub {
+            font-size: 1.4rem;
+            font-weight: 400;
+            color: #4e3e3a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 0.2rem;
+        }
+
+        .hero-text .sub i {
+            color: #f9735c;
+            -webkit-text-fill-color: #f9735c;
+        }
+
+        .hero-text p {
+            margin: 1.2rem 0 1.8rem;
+            font-size: 1.05rem;
+            max-width: 460px;
+            color: #3b2e2b;
+            opacity: 0.9;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1.4rem;
+            border-radius: 60px;
+            border: 1px solid #ffdcc9;
+            font-weight: 600;
+        }
+
+        .hero-img {
+            flex: 1 1 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="90" fill="%23fce3d4"/><text x="30" y="120" font-size="40" font-family="Arial" fill="%23b35e3a">🍕</text><text x="100" y="80" font-size="44" font-family="Arial" fill="%23b35e3a">☕</text><text x="130" y="150" font-size="36" font-family="Arial" fill="%23b35e3a">🍝</text></svg>') no-repeat center;
+            background-size: contain;
+            min-height: 180px;
+            filter: drop-shadow(0 10px 20px #f7c4b0);
+        }
+
+        /* menu section — expanded "average menu" */
+        .menu-section {
+            padding: 4rem 5%;
+            background: #fcf7f2;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .section-title i {
+            color: #f9735c;
+            font-size: 2.2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0 1rem;
+        }
+
+        .menu-card {
+            background: rgba(255, 248, 243, 0.7);
+            backdrop-filter: blur(6px);
+            padding: 1.8rem 1.2rem;
+            border-radius: 40px 20px 40px 20px;
+            border: 1px solid #ffe1d0;
+            transition: 0.25s ease;
+            box-shadow: 0 6px 18px rgba(249, 115, 92, 0.08);
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            border-color: #f7a072;
+            box-shadow: 0 20px 28px -12px #f7a07270;
+        }
+
+        .menu-card h3 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px dashed #f7d2be;
+            padding-bottom: 8px;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .menu-card .price {
+            background: #f9735c;
+            color: white;
+            padding: 0.1rem 0.9rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            white-space: nowrap;
+        }
+
+        .menu-card .desc {
+            margin: 0.8rem 0 0.2rem;
+            opacity: 0.75;
+            font-weight: 300;
+            font-size: 0.95rem;
+        }
+
+        .menu-card .emoji-tag {
+            font-size: 1.5rem;
+            margin-right: 6px;
+        }
+
+        .menu-subnote {
+            margin-top: 0.5rem;
+            opacity: 0.6;
+            font-weight: 300;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* info panel */
+        .info-panel {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            padding: 2rem 5%;
+            background: #fff3eb;
+            border-top: 2px solid #ffdcc9;
+            border-bottom: 2px solid #ffdcc9;
+            justify-content: space-between;
+        }
+
+        .info-card {
+            flex: 1 1 180px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(4px);
+            border-radius: 60px 20px 60px 20px;
+            padding: 1rem 1.6rem;
+            border: 1px solid #ffd0bb;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card i {
+            font-size: 2rem;
+            color: #f9735c;
+            min-width: 36px;
+        }
+
+        .info-card .info-text {
+            font-weight: 500;
+        }
+
+        .info-card .info-text small {
+            display: block;
+            opacity: 0.6;
+            font-weight: 300;
+        }
+
+        /* reservation */
+        .reserve-section {
+            padding: 3.5rem 5%;
+            background: linear-gradient(145deg, #fff6ef, #fdeee4);
+        }
+
+        .reserve-box {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2.5rem 2.8rem;
+            border-radius: 80px 20px 80px 20px;
+            background: rgba(255, 242, 235, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #ffc8b0;
+            box-shadow: 0 20px 50px -16px #e7b8a2;
+        }
+
+        .reserve-box h2 {
+            font-size: 2.4rem;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .reserve-box h2 i {
+            color: #f9735c;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.8rem 1.2rem;
+            border-radius: 60px;
+            border: 1px solid #f5cdbb;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(4px);
+            font-size: 1rem;
+            transition: 0.15s;
+            outline: none;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #f9735c;
+            box-shadow: 0 0 0 4px #f9735c30;
+        }
+
+        .btn-submit {
+            background: #f9735c;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.2rem;
+            width: 100%;
+            margin-top: 0.5rem;
+            transition: 0.2s;
+            cursor: pointer;
+            box-shadow: 0 6px 18px #f9735c70;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-submit:hover {
+            background: #e05a42;
+            transform: scale(1.01);
+            box-shadow: 0 10px 28px #e05a4270;
+        }
+
+        .credit {
+            text-align: center;
+            margin-top: 2.5rem;
+            font-weight: 500;
+            color: #5b4a44;
+            letter-spacing: 0.5px;
+        }
+
+        .credit i {
+            color: #f9735c;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.8rem 5%;
+            background: #f5e3d9;
+            border-top: 2px solid #ffd0bb;
+            color: #3a2e2a;
+            font-weight: 400;
+        }
+
+        @media (max-width: 680px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+            .nav-links {
+                justify-content: center;
+                gap: 1rem;
+            }
+            .hero-text h1 {
+                font-size: 3rem;
+            }
+            .reserve-box {
+                padding: 1.8rem;
+            }
+            .info-panel {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+    <div class="logo"><i class="fas fa-mug-saucer"></i> zesto café</div>
+    <div class="nav-links">
+        <a href="#menu">menu</a>
+        <a href="#info">location</a>
+        <a href="#reserve" class="btn-reserve-nav"><i class="fas fa-calendar-check"></i> book a seat</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-text">
+        <h1>zesto <br>vibes only</h1>
+        <div class="sub"><i class="fas fa-location-dot"></i> parigam · pulwama</div>
+        <p>📍 fresh, local & made with love. from breakfast to dinner – great taste, fair prices.</p>
+        <div class="hero-stats">
+            <span class="stat-item"><i class="fas fa-utensils"></i> 20+ dishes</span>
+            <span class="stat-item"><i class="fas fa-star"></i> 4.8 ⭐</span>
+        </div>
+    </div>
+    <div class="hero-img"></div>
+</div>
+
+<!-- ========== EXPANDED MENU ========== -->
+<section class="menu-section" id="menu">
+    <div class="section-title">
+        <i class="fas fa-bars"></i> full menu
+    </div>
+    <div class="menu-grid">
+
+        <!-- 1 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍔</span>classic burger</span> <span class="price">₹249</span></h3>
+            <div class="desc">beef/chicken patty, cheese, lettuce, zesto sauce</div>
+        </div>
+        <!-- 2 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍕</span>margherita pizza</span> <span class="price">₹299</span></h3>
+            <div class="desc">fresh mozzarella, basil, tomato sauce</div>
+        </div>
+        <!-- 3 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍝</span>pasta alfredo</span> <span class="price">₹279</span></h3>
+            <div class="desc">creamy parmesan, garlic, penne, herb oil</div>
+        </div>
+        <!-- 4 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🥗</span>zesto salad</span> <span class="price">₹219</span></h3>
+            <div class="desc">mixed greens, avocado, grilled chicken, citrus vinaigrette</div>
+        </div>
+        <!-- 5 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🥪</span>grilled sandwich</span> <span class="price">₹189</span></h3>
+            <div class="desc">paneer / chicken, bell peppers, pesto mayo</div>
+        </div>
+        <!-- 6 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍣</span>sushi bowl</span> <span class="price">₹329</span></h3>
+            <div class="desc">seasonal fish, avocado, sticky rice, wasabi</div>
+        </div>
+        <!-- 7 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🌯</span>zesto wrap</span> <span class="price">₹209</span></h3>
+            <div class="desc">hummus, falafel / chicken, tabbouleh, tahini</div>
+        </div>
+        <!-- 8 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍳</span>all-day breakfast</span> <span class="price">₹259</span></h3>
+            <div class="desc">eggs, toast, avocado, baked beans, sausage</div>
+        </div>
+        <!-- 9 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">☕</span>caffè latte</span> <span class="price">₹149</span></h3>
+            <div class="desc">oat / almond milk option, caramel or vanilla</div>
+        </div>
+        <!-- 10 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍵</span>matcha latte</span> <span class="price">₹169</span></h3>
+            <div class="desc">ceremonial matcha, steamed milk, honey</div>
+        </div>
+        <!-- 11 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🧋</span>bubble tea</span> <span class="price">₹179</span></h3>
+            <div class="desc">tapioca pearls, milk tea, fruit flavors</div>
+        </div>
+        <!-- 12 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍰</span>red velvet cake</span> <span class="price">₹189</span></h3>
+            <div class="desc">cream cheese frosting, berry compote</div>
+        </div>
+        <!-- 13 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🥐</span>croissant</span> <span class="price">₹129</span></h3>
+            <div class="desc">buttery, flaky, plain or chocolate filled</div>
+        </div>
+        <!-- 14 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍟</span>loaded fries</span> <span class="price">₹199</span></h3>
+            <div class="desc">cheese sauce, bacon bits, jalapeños, sour cream</div>
+        </div>
+        <!-- 15 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🥤</span>fresh juice</span> <span class="price">₹139</span></h3>
+            <div class="desc">orange, watermelon, or mixed berry</div>
+        </div>
+        <!-- 16 -->
+        <div class="menu-card">
+            <h3><span><span class="emoji-tag">🍦</span>affogato</span> <span class="price">₹159</span></h3>
+            <div class="desc">vanilla gelato, espresso shot, chocolate shavings</div>
+        </div>
+
+    </div>
+    <div class="menu-subnote"><i class="fas fa-tag"></i> all prices in INR · inclusive of taxes</div>
+</section>
+
+<!-- LOCATION + CONTACT -->
+<div class="info-panel" id="info">
+    <div class="info-card">
+        <i class="fas fa-location-dot"></i>
+        <div class="info-text">
+            parigam, pulwama <small>📍 j&k, 192301</small>
+        </div>
+    </div>
+    <div class="info-card">
+        <i class="fas fa-phone"></i>
+        <div class="info-text">
+            9596414280 <small>call / whatsapp</small>
+        </div>
+    </div>
+    <div class="info-card">
+        <i class="fas fa-envelope"></i>
+        <div class="info-text">
+            zaminbilal225@gmail.com <small>drop a mail</small>
+        </div>
+    </div>
+</div>
+
+<!-- RESERVATION -->
+<section class="reserve-section" id="reserve">
+    <div class="reserve-box">
+        <h2><i class="fas fa-chair"></i> book a seat · reserve</h2>
+        <form id="reserveForm">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> name</label>
+                <input type="text" placeholder="your name" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-people-group"></i> guests</label>
+                <select>
+                    <option>1 person</option>
+                    <option selected>2 people</option>
+                    <option>3 people</option>
+                    <option>4 people</option>
+                    <option>5+</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar-day"></i> date</label>
+                <input type="date" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-clock"></i> time</label>
+                <input type="time" value="19:00" required>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fas fa-check-circle"></i> confirm reservation</button>
+        </form>
+        <div id="reserveMessage" style="margin-top: 1.2rem; text-align: center; font-weight: 500; color: #1f6d3b;"></div>
+    </div>
+</section>
+
+<!-- ZAMIN CREATION -->
+<div class="credit">
+    <i class="fas fa-crown"></i> zamin creation · gen z style
+</div>
+
+<footer>
+    <i class="fas fa-heart" style="color: #f9735c;"></i> zesto cafe · parigam pulwama · 2026
+</footer>
+
+<script>
+    document.getElementById('reserveForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const msg = document.getElementById('reserveMessage');
+        msg.innerHTML = '✅ seat reserved! we’ll text you. <i class="fas fa-smile-wink"></i>';
+        msg.style.color = '#1f6d3b';
+        setTimeout(() => {
+            msg.innerHTML = '';
+        }, 5000);
+        this.querySelector('input[type="text"]').value = '';
+        this.querySelector('input[type="date"]').value = '';
+        this.querySelector('input[type="time"]').value = '19:00';
+    });
+</script>
+
+</body>
+</html>
